@@ -1,0 +1,44 @@
+---
+# UNLISTED survey page: not in the menu, sitemap or search engines. Share the link directly.
+layout: page
+title: Chamber Leader Questionnaire
+permalink: /survey/chamber-2ca88d
+eyebrow: Black Business in North Carolina
+heading: Chamber Leader Questionnaire
+lede: "Based on what you see among Black-owned businesses in your area, how much do you agree with each statement? Choose one answer per statement. It takes about 5 minutes."
+sitemap: false
+noindex: true
+---
+{% include survey-style.html %}
+<section class="section">
+  <div class="wrap sv-wrap">
+    <form class="form card sv-form" action="{{ site.form_endpoint }}" method="POST">
+      {% include survey-contact.html subject="Survey response: Chamber Leader" survey="Chamber Leader" org_label="Organization name" %}
+
+      <h2 class="sv-h">Business environment</h2>
+      {% include survey-scale.html n=1 text="Black-owned businesses in North Carolina have less room for error than other businesses." %}
+      {% include survey-scale.html n=2 text="Black-owned businesses face more obstacles staying afloat than other businesses do." %}
+      {% include survey-scale.html n=3 text="Black-owned businesses in North Carolina do not compete on a level playing field." %}
+
+      <h2 class="sv-h">Support</h2>
+      {% include survey-scale.html n=4 text="Black-owned businesses do not get the same support from state and local government that other businesses get." %}
+      {% include survey-scale.html n=5 text="Black-owned businesses do not have the same fair shot at state and local government contracts as other businesses." %}
+      {% include survey-scale.html n=6 text="Black-owned businesses have less access to organizations that help businesses grow than other businesses do." %}
+      {% include survey-scale.html n=7 text="Support for Black-owned businesses has been pulled back in ways other businesses have not experienced." %}
+
+      <h2 class="sv-h">Access to capital</h2>
+      {% include survey-scale.html n=8 text="Black business owners are less likely than other business owners to apply for loans or credit because they expect to be treated unfairly." %}
+
+      <h2 class="sv-h">Black chambers</h2>
+      {% include survey-scale.html n=9 text="Black chambers and business organizations in North Carolina do not get the support they need to fully serve their members." %}
+      {% include survey-scale.html n=10 text="Black chambers in North Carolina receive less support from government, corporations, and funders than other chambers of commerce." %}
+
+      <h2 class="sv-h">In your own words</h2>
+      <label><span><span class="sv-n">11.</span> What is the biggest issue Black-owned businesses in your area face right now?</span><textarea name="Q11" rows="4"></textarea></label>
+      <label><span><span class="sv-n">12.</span> If you could tell state legislators one thing, what would it be?</span><textarea name="Q12" rows="4"></textarea></label>
+
+      {% include survey-optin.html %}
+      <button class="btn btn-green btn-block" type="submit">Submit survey</button>
+    </form>
+  </div>
+</section>
