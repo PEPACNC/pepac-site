@@ -1,0 +1,9 @@
+{%- comment -%} Required contact block + hidden FormSubmit fields. Params: subject, survey {%- endcomment -%}
+<input type="hidden" name="_subject" value="{{ include.subject }}">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{{ site.url }}/survey/thanks">
+<input type="hidden" name="Survey" value="{{ include.survey }}">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<h2 class="sv-h">About you</h2>
+<div class="row"><label><span>Full name <span class="req">*</span></span><input name="Name" required autocomplete="name"></label><label><span>Email <span class="req">*</span></span><input type="email" name="email" required autocomplete="email"></label></div>
+<div class="row"><label><span>{{ include.org_label | default: "Business name" }} <span class="req">*</span></span><input name="Organization" required autocomplete="organization"></label><label><span>Role / title <span class="req">*</span></span><input name="Role" required autocomplete="organization-title"></label></div>

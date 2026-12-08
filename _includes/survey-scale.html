@@ -1,0 +1,9 @@
+{%- comment -%} One agree/disagree statement. Params: n, text, note (optional), na (optional: adds "Doesn't apply") {%- endcomment -%}
+<fieldset class="sv-q">
+  <legend><span class="sv-n">{{ include.n }}.</span> {{ include.text }}{% if include.note %} <em class="sv-note">{{ include.note }}</em>{% endif %}</legend>
+  <div class="sv-scale{% if include.na %} has-na{% endif %}">
+    {% assign opts = "Strongly disagree|Disagree|Neutral|Agree|Strongly agree" | split: "|" %}
+    {% for o in opts %}<label><input type="radio" name="Q{{ include.n }}" value="{{ o }}" required><span>{{ o }}</span></label>{% endfor %}
+    {% if include.na %}<label class="sv-na"><input type="radio" name="Q{{ include.n }}" value="Doesn't apply"><span>Doesn’t apply</span></label>{% endif %}
+  </div>
+</fieldset>
