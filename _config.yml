@@ -8,11 +8,12 @@ lang: en-US
 # ---- Settings you may want to change ----
 # Main PEPAC ActBlue contribution form (no trailing slash).
 actblue_url: "https://secure.actblue.com/donate/pepac_fund"
-# Where every form on the site is delivered (FormSubmit.co — no account needed;
-# the first submission sends a one-time activation email to this address).
-form_endpoint: "https://formsubmit.co/nathan@peoplesempowermentpac.org"
-# Survey pages (/survey/...) send answers to this Google Apps Script web app, which writes them
-# into the "PEPAC Survey Responses" Google Sheet in nathan@peoplesempowermentpac.org's Drive.
+# Where every form on the site is delivered: a Google Apps Script web app ("PEPAC Survey Receiver")
+# that writes each submission as a row in the "PEPAC Survey Responses" Google Sheet
+# (nathan@peoplesempowermentpac.org's Drive) and emails a copy of site-form messages to nathan@.
+# One tab per form. Replaced FormSubmit.co on Dec 8, 2026.
+form_endpoint: "https://script.google.com/macros/s/AKfycbxDUu1sUPm60o3Yguc5dG3hKZtbtApBYgtfP-C1jS17nBi9QAZucpkiAQTVd89AcBiV/exec"
+# The unlisted survey pages (/survey/...) use the same receiver.
 survey_endpoint: "https://script.google.com/macros/s/AKfycbxDUu1sUPm60o3Yguc5dG3hKZtbtApBYgtfP-C1jS17nBi9QAZucpkiAQTVd89AcBiV/exec"
 paid_for_by: "Paid for by People's Empowerment PAC. Not authorized by any candidate or candidate's committee."
 social: []   # e.g. - { name: Facebook, url: "https://facebook.com/..." }
