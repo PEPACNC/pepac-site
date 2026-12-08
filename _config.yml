@@ -11,6 +11,9 @@ actblue_url: "https://secure.actblue.com/donate/pepac_fund"
 # Where every form on the site is delivered (FormSubmit.co — no account needed;
 # the first submission sends a one-time activation email to this address).
 form_endpoint: "https://formsubmit.co/nathan@peoplesempowermentpac.org"
+# Survey pages (/survey/...) send answers to this Google Apps Script web app, which writes them
+# into the "PEPAC Survey Responses" Google Sheet in nathan@peoplesempowermentpac.org's Drive.
+survey_endpoint: "https://script.google.com/macros/s/AKfycbxDUu1sUPm60o3Yguc5dG3hKZtbtApBYgtfP-C1jS17nBi9QAZucpkiAQTVd89AcBiV/exec"
 paid_for_by: "Paid for by People's Empowerment PAC. Not authorized by any candidate or candidate's committee."
 social: []   # e.g. - { name: Facebook, url: "https://facebook.com/..." }
 # GoatCounter visitor stats (dashboard: https://pepac.goatcounter.com). Used on the voter guide pages.
