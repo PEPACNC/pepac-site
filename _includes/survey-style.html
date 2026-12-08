@@ -19,3 +19,18 @@
 .sv-optin{font-size:.8rem;line-height:1.5;color:var(--muted);background:var(--paper);border:1px solid #e4dccf;border-radius:10px;padding:12px 14px;margin:0}
 .sv-optin a{color:var(--red);font-weight:700}
 </style>
+<script>
+// Send answers to the Google Sheet in the background, then show the thank-you page.
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('form[data-survey]').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var btn=f.querySelector('button[type=submit]');
+      btn.disabled=true;btn.textContent='Sending…';
+      fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+        .then(function(){location.href='{{ "/survey/thanks" | relative_url }}';})
+        .catch(function(){btn.disabled=false;btn.textContent='Submit survey';alert('Sorry, something went wrong. Please check your connection and try again.');});
+    });
+  });
+});
+</script>

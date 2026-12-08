@@ -1,7 +1,4 @@
-{%- comment -%} Required contact block + hidden FormSubmit fields. Params: subject, survey {%- endcomment -%}
-<input type="hidden" name="_subject" value="{{ include.subject }}">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="{{ site.url }}/survey/thanks">
+{%- comment -%} Required contact block + hidden fields. Params: survey, org_label {%- endcomment -%}
 <input type="hidden" name="Survey" value="{{ include.survey }}">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <h2 class="sv-h">About you</h2>
