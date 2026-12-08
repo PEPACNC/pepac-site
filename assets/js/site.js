@@ -28,9 +28,16 @@
       var s=document.createElement('span');s.className='countdown';s.textContent=days===0?'Today':days===1?'Tomorrow':days+' days';li.querySelector('.label').appendChild(s);}
   });
 
-  // Forms: send visitor back to this site's thank-you page
+  // Forms: send the submission to the Google Sheet receiver in the background,
+  // then show this site's thank-you page.
   document.querySelectorAll('form[data-form]').forEach(function(f){
-    var nx=f.querySelector('input[name=_next]');
-    if(nx){nx.value=location.origin+(document.documentElement.dataset.base||'')+'/thanks';}
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var btn=f.querySelector('button[type=submit]'),label=btn?btn.textContent:'';
+      if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+        .then(function(){location.href=location.origin+(document.documentElement.dataset.base||'')+'/thanks';})
+        .catch(function(){if(btn){btn.disabled=false;btn.textContent=label;}alert('Sorry, something went wrong. Please check your connection and try again.');});
+    });
   });
 })();
