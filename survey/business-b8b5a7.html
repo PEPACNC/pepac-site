@@ -12,7 +12,7 @@ noindex: true
 {% include survey-style.html %}
 <section class="section">
   <div class="wrap sv-wrap">
-    <form class="form card sv-form" action="{{ site.form_endpoint }}" method="POST">
+    <form class="form card sv-form" action="{{ site.survey_endpoint }}" data-survey method="POST">
       {% include survey-contact.html subject="Survey response: Business Owner" survey="Business Owner" %}
 
       <h2 class="sv-h">Business environment</h2>
